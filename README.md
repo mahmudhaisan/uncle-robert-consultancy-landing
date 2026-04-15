@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Uncle Robert Consulting | Digital Portfolio
 
-## Getting Started
+A high-performance, **Headless WordPress** web application. This platform serves as the digital headquarters for a boutique strategic consultancy, leveraging Next.js for a premium frontend experience and WordPress as a robust content management engine.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🏗 Tech Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* **Frontend:** [Next.js 14+](https://nextjs.org/) (App Router)
+* **Backend:** [WordPress](https://wordpress.org/) (Headless CMS via WPGraphQL)
+* **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+* **Animations:** [GSAP](https://greensock.com/gsap/) & [Framer Motion](https://www.framer.com/motion/)
+* **Deployment:** [Vercel](https://vercel.com/) (Frontend)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 💎 Design Philosophy: "The Architect's Edge"
 
-## Learn More
+The site utilizes a **"Paper & Ink" minimalist aesthetic** to convey authority and precision:
 
-To learn more about Next.js, take a look at the following resources:
+* **Typography:** High-contrast serif headings for a legacy feel, paired with modern sans-serif body text for readability.
+* **Visuals:** Subtle shadows, "crisp-border" containers, and a monochromatic palette with strategic professional accents.
+* **UX:** Heavy emphasis on intentional whitespace to mirror "Strategic Clarity."
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Key Features
 
-## Deploy on Vercel
+* **Dynamic Content Sync:** Case Studies, Insights, and Leadership profiles are managed in WordPress and fetched via GraphQL for sub-second page loads.
+* **Strategic Audit Funnel:** A custom-built, multi-step React form designed to qualify leads and capture high-intent data.
+* **Portfolio Vault:** Categorized display of $15B+ in managed acquisitions and global re-alignments.
+* **Modern Animations:** GSAP-powered scroll triggers and smooth transitions to reinforce a premium, "boutique" digital experience.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠 Getting Started
+
+### 1. Backend Setup (WordPress)
+1.  Ensure **WPGraphQL** and **Advanced Custom Fields (ACF)** are installed on your WordPress instance.
+2.  Configure your Custom Post Types (CPTs) for *Services*, *Case Studies*, and *Team Members*.
+3.  Set your GraphQL endpoint (e.g., `https://api.unclerobert.com/graphql`).
+
+### 2. Frontend Setup (Next.js)
+1.  **Clone & Install:**
+    ```bash
+    git clone [https://github.com/your-repo/uncle-robert-consulting.git](https://github.com/your-repo/uncle-robert-consulting.git)
+    cd uncle-robert-consulting
+    npm install
+    ```
+2.  **Environment Variables:** Create a `.env.local` file in the root directory:
+    ```env
+    NEXT_PUBLIC_WORDPRESS_API_URL=[https://your-wp-site.com/graphql](https://your-wp-site.com/graphql)
+    WORDPRESS_AUTH_REFRESH_TOKEN=your_token_here
+    ```
+3.  **Development Mode:**
+    ```bash
+    npm run dev
+    ```
+
+---
+
+## 📁 Project Structure
+
+```text
+├── app/                # Next.js App Router (Server Components & Layouts)
+├── components/         # UI Kit (Hero, AuditForm, Marquee, ServiceGrid)
+├── lib/                # GraphQL Queries & WordPress API Client
+├── hooks/              # Custom React hooks for GSAP animations
+├── public/             # Static assets and brand guidelines
+└── styles/             # Tailwind & Global CSS configurations
+
+
+🌐 Deployment
+Frontend: Deployed on Vercel with Incremental Static Regeneration (ISR) to ensure content from WordPress updates without requiring a full rebuild.
+
+Backend: Hosted on a performance-tuned WordPress environment.
